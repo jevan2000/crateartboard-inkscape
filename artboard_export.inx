@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Artboard Export</name>
+    <id>com.hermes.artboard_export</id>
+    <param name="tab" type="notebook">
+        <page name="export_page" gui-text="Export pages">
+            <label appearance="header">One file per page, named from its label</label>
+            <param name="folder" type="path" mode="folder" gui-text="Output folder (blank: next to the document)"></param>
+            <param name="format" type="optiongroup" appearance="combo" gui-text="Format">
+                <option value="png">PNG</option>
+                <option value="webp">WebP</option>
+                <option value="jpeg">JPEG</option>
+            </param>
+            <param name="scales" type="string" gui-text="Scales, comma separated">1,2</param>
+            <param name="background" type="optiongroup" appearance="combo" gui-text="Background">
+                <option value="document">Document page colour</option>
+                <option value="transparent">Transparent</option>
+                <option value="white">White</option>
+            </param>
+            <param name="quality" type="int" min="1" max="100" gui-text="WebP and JPEG quality">90</param>
+            <param name="contact-sheet" type="bool" gui-text="Also write a contact sheet PNG">false</param>
+            <param name="open-folder" type="bool" gui-text="Show the folder when finished">true</param>
+        </page>
+        <page name="help_page" gui-text="How this works">
+            <label appearance="header">The workflow</label>
+            <label>1. Name the pages in the Pages tool. The label becomes the filename.</label>
+            <label>2. Choose a folder, format and scales. 1,2 writes page.png and page@2x.png.</label>
+            <label>3. Apply. Blank or repeated labels become page-N, so nothing is overwritten.</label>
+            <label appearance="header">Backgrounds and formats</label>
+            <label>Document uses the page colour; White is opaque; Transparent keeps alpha.</label>
+            <label>JPEG has no alpha, so a transparent page is flattened onto white.</label>
+            <label appearance="header">Contact sheet and print</label>
+            <label>Optional contact-sheet.png tiles every page at 1x, captioned by label.</label>
+            <label>This exports pixels. Use the CMYK Export extension for print output.</label>
+        </page>
+    </param>
+    <effect needs-live-preview="false">
+        <object-type>all</object-type>
+        <effects-menu>
+            <submenu name="Export"/>
+        </effects-menu>
+    </effect>
+    <script>
+        <command location="inx" interpreter="python">artboard_export.py</command>
+    </script>
+</inkscape-extension>
